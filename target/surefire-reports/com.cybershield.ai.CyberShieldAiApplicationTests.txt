@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.cybershield.ai.CyberShieldAiApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.753 s -- in com.cybershield.ai.CyberShieldAiApplicationTests

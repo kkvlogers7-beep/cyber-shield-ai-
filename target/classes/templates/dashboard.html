@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield AI Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body class="dashboard-page">
+<aside>
+    <div class="brand">
+        <div class="brand-mark">CS</div>
+        <div>
+            <h2>CyberShield AI</h2>
+            <span>Security Console</span>
+        </div>
+    </div>
+
+    <nav class="side-menu" aria-label="Dashboard menu">
+        <a class="nav-link active" href="#overview" data-target="overview"><span class="nav-icon">DB</span><span class="nav-text">Dashboard</span></a>
+        <a class="nav-link" href="#wifiPanel" data-target="wifiPanel"><span class="nav-icon">WF</span><span class="nav-text">WiFi Analyzer</span></a>
+        <a class="nav-link" href="#appPanel" data-target="appPanel"><span class="nav-icon">AP</span><span class="nav-text">App Scanner</span></a>
+        <a class="nav-link" href="#keyloggerPanel" data-target="keyloggerPanel"><span class="nav-icon">KY</span><span class="nav-text">Keylogger Detection</span></a>
+        <a class="nav-link" href="#cameraPanel" data-target="cameraPanel"><span class="nav-icon">CM</span><span class="nav-text">Camera Verify</span></a>
+        <a class="nav-link" href="#typingPanel" data-target="typingPanel"><span class="nav-icon">TP</span><span class="nav-text">Typing Analyzer</span></a>
+        <a class="nav-link" href="#historyPanel" data-target="historyPanel"><span class="nav-icon">HS</span><span class="nav-text">History</span></a>
+        <a class="nav-link" href="#alertsPanel" data-target="alertsPanel"><span class="nav-icon">AL</span><span class="nav-text">Alerts</span></a>
+    </nav>
+
+    <div class="menu-status" id="liveMonitor">
+        <span class="pulse" id="livePulse"></span>
+        <div>
+            <strong id="liveStatus">Live Monitor</strong>
+            <small id="liveDetail">Connecting to API...</small>
+            <div class="monitor-stats">
+                <span><b id="liveAlertCount">0</b> alerts</span>
+                <span id="liveUpdated">--:--</span>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<main>
+    <header class="dashboard-hero">
+        <div>
+            <span class="eyebrow">AI Threat Operations</span>
+            <h1>Security Dashboard</h1>
+            <p>Monitor WiFi exposure, app permissions, scan history, and alert activity from one console.</p>
+        </div>
+        <div class="hero-actions">
+            <a href="#wifiPanel" class="quick-link" data-target="wifiPanel">WiFi Scan</a>
+            <a href="#appPanel" class="quick-link" data-target="appPanel">App Scan</a>
+            <a href="#keyloggerPanel" class="quick-link" data-target="keyloggerPanel">Keylogger Detection</a>
+            <a href="#cameraPanel" class="quick-link" data-target="cameraPanel">Camera Verify</a>
+        </div>
+    </header>
+    <section class="dashboard-visual" aria-label="Cyber threat visualization">
+        <img src="/images/dashboard-matrix.png" alt="Digital matrix cyber security visualization">
+    </section>
+
+    <section id="overview" class="view-section">
+        <div class="cards">
+            <div class="card metric-card score-card">
+                <div class="metric-icon">AI</div>
+                <span>Security Score</span>
+                <h2 id="score">100%</h2>
+                <p id="scoreText">No active risk detected</p>
+            </div>
+            <div class="card metric-card">
+                <div class="metric-icon">TL</div>
+                <span>AI Threat Level</span>
+                <h2 id="level">SAFE</h2>
+                <p>Live risk classification</p>
+            </div>
+            <div class="card metric-card">
+                <div class="metric-icon">WF</div>
+                <span>WiFi Risk</span>
+                <h2 id="wifiStatus">Ready</h2>
+                <p>WPA2/WPA3 recommended</p>
+            </div>
+            <div class="card metric-card alert-card">
+                <div class="metric-icon">AL</div>
+                <span>Alerts</span>
+                <h2 id="alertCount">0</h2>
+                <p>Suspicious events</p>
+            </div>
+        </div>
+
+        <section class="panel analyzer-panel">
+            <div class="panel-title">
+                <div>
+                    <span class="eyebrow">Analyzer Core</span>
+                    <h2>Threat Analysis Center</h2>
+                </div>
+                <span class="panel-badge">Multi-layer scan</span>
+            </div>
+            <div class="analyzer-grid">
+                <div class="analysis-orb" aria-label="AI risk analysis visual">
+                    <span>AI</span>
+                </div>
+                <div class="analysis-stack">
+                    <div class="analysis-row">
+                        <div><strong>Network Exposure</strong><span>Encryption and signal audit</span></div>
+                        <b>Ready</b>
+                    </div>
+                    <div class="analysis-bar"><span class="bar-network"></span></div>
+                    <div class="analysis-row">
+                        <div><strong>App Permissions</strong><span>Camera, mic, location, unknown source</span></div>
+                        <b>Analyzing</b>
+                    </div>
+                    <div class="analysis-bar warning-bar"><span class="bar-apps"></span></div>
+                    <div class="analysis-row">
+                        <div><strong>Keylogger Signals</strong><span>Hooks, startup, clipboard, network activity</span></div>
+                        <b>Watch</b>
+                    </div>
+                    <div class="analysis-bar danger-bar"><span class="bar-keys"></span></div>
+                    <div class="analysis-row">
+                        <div><strong>Device Access</strong><span>Camera permission verification</span></div>
+                        <b>Verify</b>
+                    </div>
+                    <div class="analysis-bar"><span class="bar-device"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-title">
+                <div>
+                    <span class="eyebrow">Session</span>
+                    <h2>Account Access</h2>
+                </div>
+                <span class="panel-badge">Demo auth</span>
+            </div>
+            <div class="grid auth-grid form-grid">
+                <label class="field"><span>Username</span><input id="authUsername" autocomplete="username" placeholder="student_admin"></label>
+                <label class="field"><span>Email</span><input id="authEmail" autocomplete="email" placeholder="student@example.com"></label>
+                <label class="field"><span>Password</span><input id="authPassword" autocomplete="current-password" type="password" placeholder="Password"></label>
+                <button id="registerBtn">Register</button>
+                <button id="loginBtn">Login</button>
+            </div>
+            <p id="authStatus" class="status-line">Not logged in</p>
+        </section>
+    </section>
+
+    <section id="wifiPanel" class="panel view-section">
+        <div class="panel-title">
+            <div>
+                <span class="eyebrow">Network Defense</span>
+                <h2>Run AI WiFi Scan</h2>
+            </div>
+            <span class="panel-badge">Live scoring</span>
+        </div>
+        <div class="grid form-grid">
+            <label class="field"><span>SSID</span><input id="ssid" placeholder="College_WiFi"></label>
+            <label class="field"><span>Encryption</span><select id="enc">
+                    <option>WPA3</option>
+                    <option>WPA2</option>
+                    <option>WPA</option>
+                    <option>WEP</option>
+                    <option>OPEN</option>
+                </select></label>
+            <label class="field"><span>Signal Strength</span><input id="signal" type="number" min="0" max="100" value="75" placeholder="Signal strength"></label>
+            <button id="scanWifiBtn">Analyze WiFi</button>
+        </div>
+        <pre id="wifiResult" class="result-box">WiFi scan result will appear here.</pre>
+    </section>
+
+    <section id="appPanel" class="panel view-section">
+        <div class="app-visual-grid">
+            <figure class="app-visual">
+                <img src="/images/dashboard-matrix.png" alt="Encrypted data stream">
+            </figure>
+            <figure class="app-visual">
+                <img src="/images/app-analyzer-mask.png" alt="Anonymous code threat visualization">
+            </figure>
+        </div>
+        <div class="panel-title">
+            <div>
+                <span class="eyebrow">Device Defense</span>
+                <h2>Run AI App Permission Scan</h2>
+            </div>
+            <span class="panel-badge">Permission risk</span>
+        </div>
+        <div class="grid form-grid">
+            <label class="field"><span>App Name</span><input id="appName" placeholder="Demo App"></label>
+            <label class="field"><span>Package Name</span><input id="pkg" placeholder="com.demo.app"></label>
+            <label class="field"><span>Dangerous Permissions</span><input id="perm" type="number" min="0" value="3" placeholder="3"></label>
+            <label class="check-tile"><input id="camera" type="checkbox"> Camera</label>
+            <label class="check-tile"><input id="mic" type="checkbox"> Mic</label>
+            <label class="check-tile"><input id="loc" type="checkbox"> Location</label>
+            <label class="check-tile"><input id="unknown" type="checkbox"> Unknown source</label>
+            <button id="scanAppBtn">Analyze App</button>
+        </div>
+        <pre id="appResult" class="result-box">App scan result will appear here.</pre>
+    </section>
+
+    <section id="keyloggerPanel" class="panel keylogger-panel view-section">
+        <div class="panel-title">
+            <div>
+                <span class="eyebrow">Key Defense</span>
+                <h2>Keylogger Detection</h2>
+            </div>
+            <span class="panel-badge">Behavior scan</span>
+        </div>
+        <div class="keylogger-layout">
+            <div class="grid form-grid">
+                <label class="field"><span>App Name</span><input id="keyAppName" placeholder="Unknown input monitor"></label>
+                <label class="field"><span>Process Name</span><input id="keyProcess" placeholder="input-service.exe"></label>
+                <label class="check-tile"><input id="keyHook" type="checkbox"> Global keyboard hook</label>
+                <label class="check-tile"><input id="keyAccessibility" type="checkbox"> Accessibility/input access</label>
+                <label class="check-tile"><input id="keyClipboard" type="checkbox"> Clipboard reading</label>
+                <label class="check-tile"><input id="keyStartup" type="checkbox"> Starts with device</label>
+                <label class="check-tile"><input id="keyUnsigned" type="checkbox"> Unsigned app</label>
+                <label class="check-tile"><input id="keyNetwork" type="checkbox"> Sends network data</label>
+                <button id="scanKeyloggerBtn">Detect Keylogger</button>
+            </div>
+            <div class="keylogger-summary" aria-live="polite">
+                <div class="stat-tile danger-tile"><span>Detection Score</span><strong id="keyRiskScore">100%</strong></div>
+                <div class="stat-tile"><span>Threat Level</span><strong id="keyThreatLevel">SAFE</strong></div>
+                <div class="stat-tile"><span>Indicators</span><strong id="keyIndicatorCount">0</strong></div>
+                <div class="stat-tile"><span>Status</span><strong id="keyDetectionStatus">Ready</strong></div>
+            </div>
+        </div>
+        <div class="live-key-test">
+            <label class="field">
+                <span>Running Key Test</span>
+                <textarea id="keyRunTest" rows="5" autocomplete="off" spellcheck="false" placeholder="Type here to verify that only visible dashboard input is being counted."></textarea>
+            </label>
+            <div class="typing-stats" aria-live="polite">
+                <div class="stat-tile"><span>Live Keys</span><strong id="keyLiveCount">0</strong></div>
+                <div class="stat-tile"><span>Last Key</span><strong id="keyLiveLast">--</strong></div>
+            </div>
+        </div>
+        <pre id="keyloggerResult" class="result-box">Keylogger detection result will appear here.</pre>
+    </section>
+
+    <section id="cameraPanel" class="panel camera-panel view-section">
+        <div class="panel-title">
+            <div>
+                <span class="eyebrow">Device Access</span>
+                <h2>Camera Verification</h2>
+            </div>
+            <span class="panel-badge">Permission check</span>
+        </div>
+        <div class="camera-layout">
+            <div class="camera-stage">
+                <video id="cameraPreview" autoplay playsinline muted></video>
+            </div>
+            <div class="camera-tools">
+                <div class="stat-tile"><span>Camera Status</span><strong id="cameraStatus">Not checked</strong></div>
+                <div class="stat-tile"><span>Devices Found</span><strong id="cameraCount">0</strong></div>
+                <button id="verifyCameraBtn" type="button">Verify Camera</button>
+                <button id="stopCameraBtn" type="button">Stop Camera</button>
+                <p id="cameraDetail" class="status-line">Camera access requires browser permission and runs only in this page.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="typingPanel" class="panel view-section">
+        <div class="panel-title">
+            <div>
+                <span class="eyebrow">Input Defense</span>
+                <h2>Typing Analyzer</h2>
+            </div>
+            <span class="panel-badge">Local only</span>
+        </div>
+        <div class="typing-layout">
+            <label class="field typing-field">
+                <span>Test Typing Area</span>
+                <textarea id="typingInput" rows="9" autocomplete="off" spellcheck="false" placeholder="Type sample text here to analyze keystroke timing and input behavior."></textarea>
+            </label>
+            <div class="typing-stats" aria-live="polite">
+                <div class="stat-tile"><span>Keys</span><strong id="typingKeyCount">0</strong></div>
+                <div class="stat-tile"><span>Words</span><strong id="typingWordCount">0</strong></div>
+                <div class="stat-tile"><span>Speed</span><strong id="typingWpm">0 WPM</strong></div>
+                <div class="stat-tile"><span>Backspaces</span><strong id="typingBackspaces">0</strong></div>
+                <div class="stat-tile"><span>Last Key</span><strong id="typingLastKey">--</strong></div>
+                <div class="stat-tile"><span>Rhythm</span><strong id="typingRhythm">Idle</strong></div>
+            </div>
+        </div>
+        <div class="typing-actions">
+            <button id="resetTypingBtn" type="button">Reset Analyzer</button>
+            <p id="typingStatus" class="status-line">Analyzer is waiting for dashboard input.</p>
+        </div>
+    </section>
+
+    <section id="historyPanel" class="panel view-section">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Audit Trail</span>
+                <h2>Scan History</h2>
+            </div>
+            <button id="refreshHistoryBtn">Refresh</button>
+        </div>
+        <h3>WiFi Scans</h3>
+        <div id="wifiHistory" class="table-list"></div>
+        <h3>App Scans</h3>
+        <div id="appHistory" class="table-list"></div>
+        <h3>Keylogger Detections</h3>
+        <div id="keyloggerHistory" class="table-list"></div>
+    </section>
+
+    <section id="alertsPanel" class="panel view-section">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Incident Queue</span>
+                <h2>Recent Alerts</h2>
+            </div>
+            <button id="refreshAlertsBtn">Refresh</button>
+        </div>
+        <div id="alerts" class="alerts"></div>
+    </section>
+</main>
+
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>
